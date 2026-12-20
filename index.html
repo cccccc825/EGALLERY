@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文艺复兴艺术家图鉴 · Rinascimento</title>
+<meta name="description" content="文艺复兴艺术家图鉴：25 位大师（乔托、波提切利、达·芬奇、米开朗基罗、拉斐尔、提香、丢勒、博斯、格列柯……）、142 幅传世名画、6 个分期、66 个历史节点。含生平、绘画风格、奇闻异事、名画解读、可翻转的随机名片与交互式时间线。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23a8801f' d='M12 2.5 14.6 9h6.6l-5.3 3.9 2 6.6L12 15.6l-5.9 3.9 2-6.6L2.8 9h6.6z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<div class="paper" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader"></header>
+
+<main>
+  <!-- ============ HERO + 随机翻名片 ============ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Rinascimento · Firenze · 1400—1600</p>
+        <h1>
+          <span class="gold">RENAISSANCE</span>
+          <span class="cn">文艺复兴艺术家图鉴</span>
+        </h1>
+        <p class="lede">
+          <span class="dc">从</span>乔托在帕多瓦的墙上点亮第一缕晨光，到提香用颜料与手指揉出肉体的温度，再到格列柯把人体拉成一道燃烧的火，三百多年间，一批艺术家把"人"重新放回了世界的中心。他们雕出会呼吸的石头，画出会微笑的脸，也留下了大量荒唐、偏执、令人失笑又心折的轶事。
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="artists.html">开始浏览艺术家</a>
+          <button class="btn ghost" id="randomViewBtn">随机欣赏一幅名画</button>
+        </div>
+        <div class="hero-stats">
+          <div class="st"><b id="stA">25</b><span>位大师</span></div>
+          <div class="st"><b id="stW">142</b><span>幅传世之作</span></div>
+          <div class="st"><b id="stY">300+</b><span>年艺术跨度</span></div>
+        </div>
+      </div>
+
+      <div class="flip-stage">
+        <span class="stage-note">随机翻名片 · 一轮 142 幅不重复</span>
+
+        <div class="flipcard" id="flipcard" tabindex="0" role="button"
+             aria-label="随机名画翻名片，点击可翻面查看介绍">
+          <div class="flipcard-inner">
+
+            <!-- 正面：画作 -->
+            <div class="flipcard-face card-front">
+              <div class="art"><img src="assets/img/w-mona-lisa.webp" alt="随机名画"></div>
+              <div class="plaque">
+                <span class="t">抽一张吧</span>
+                <span class="e">Tap to reveal</span>
+                <span class="m">点击卡片翻面阅读介绍</span>
+              </div>
+            </div>
+
+            <!-- 背面：介绍 -->
+            <div class="flipcard-face card-back">
+              <div>
+                <div class="bk-top">
+                  <span class="badge">文艺复兴</span>
+                  <span class="hint-back">↺ 点击返回画面</span>
+                </div>
+                <h3>作品名称</h3>
+                <span class="en">Title</span>
+                <div class="meta-row"></div>
+                <div class="desc"><p></p></div>
+              </div>
+              <div class="byname">
+                <b>艺术家</b><em>生卒年</em>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="flip-controls">
+          <button class="btn" id="drawBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 4h16v16H4z"/><path d="M8 8h8v8H8z"/>
+            </svg>
+            再抽一幅
+          </button>
+          <span class="counter" id="drawCount">准备中…</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="rule">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#a8801f" stroke-width="1.2">
+        <path d="M12 3.2 14.2 9h6.1l-4.9 3.6 1.8 6.1L12 15.2l-5.2 3.5 1.8-6.1L3.7 9h6.1z"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ============ 艺术家精选 ============ -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow zh">MAESTRI · 大师</p>
+        <h2><span class="cn">从乔托到格列柯</span></h2>
+        <p>按出生年代排列的二十五位核心人物。每一张卡片背后，都有一段生平、一套风格，以及若干堪称离奇的轶事。</p>
+      </div>
+      <div class="artist-grid" id="featuredGrid"></div>
+      <div style="text-align:center;margin-top:2.6rem">
+        <a class="btn ghost" href="artists.html">查看全部艺术家 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 时间线预览 ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow zh">CRONOLOGIA · 年表</p>
+        <h2><span class="cn">一条三百年时间线</span></h2>
+        <p>从乔托的壁画到格列柯的托莱多，六十余个关键节点串起整段文艺复兴。</p>
+      </div>
+      <div class="tl-mini-grid" id="homeTimeline"></div>
+      <div style="text-align:center;margin-top:2.6rem">
+        <a class="btn" href="timeline.html">进入完整时间线</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 名画长廊入口 ============ -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <p class="eyebrow zh" style="color:var(--gold-2)">GALLERIA · 画廊</p>
+          <h2 style="font-family:var(--cjk-serif);color:var(--gold-3);margin-bottom:.4rem">名画长廊</h2>
+          <p style="color:rgba(248,240,222,.82);margin:0;max-width:44em">
+            142 幅传世画作的完整图录，可按流派筛选、按年代或艺术家排序，点击即可放大赏析细节与典故。
+          </p>
+        </div>
+        <a class="btn" href="gallery.html">进入长廊</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="siteFooter"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/search.js"></script>
+</body>
+</html>
